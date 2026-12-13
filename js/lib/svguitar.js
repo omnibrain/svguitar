@@ -562,16 +562,19 @@ var SVGuitarChord = /** @class */ (function () {
             }
             if (value === exports.OPEN) {
                 // draw an O
-                var classNames = [ElementType.OPEN_STRING, "".concat(ElementType.OPEN_STRING, "-").concat(stringIndex)];
+                var classNames = __spreadArray([
+                    ElementType.OPEN_STRING,
+                    "".concat(ElementType.OPEN_STRING, "-").concat(stringIndex)
+                ], __read((fingerOptions.className ? [fingerOptions.className] : [])), false);
                 var _k = _this.rectCoordinates(stringXPositions[stringIndex] - size / 2, y + padding, size, size), lineX1 = _k.x, lineY1 = _k.y;
                 _this.renderer.circle(lineX1, lineY1, size, effectiveStrokeWidth, effectiveStrokeColor, undefined, classNames);
             }
             else {
                 // draw an X
-                var classNames = [
+                var classNames = __spreadArray([
                     ElementType.SILENT_STRING,
-                    "".concat(ElementType.SILENT_STRING, "-").concat(stringIndex),
-                ];
+                    "".concat(ElementType.SILENT_STRING, "-").concat(stringIndex)
+                ], __read((fingerOptions.className ? [fingerOptions.className] : [])), false);
                 var startX = stringXPositions[stringIndex] - size / 2;
                 var endX = startX + size;
                 var startY = y + padding;

@@ -5,7 +5,7 @@ export declare class SvgJsRenderer extends Renderer {
     private backgroundElement?;
     constructor(container?: QuerySelector | HTMLElement);
     title(title: string): void;
-    line(fromX: number, fromY: number, toX: number, toY: number, strokeWidth: number, color: string): void;
+    line(fromX: number, fromY: number, toX: number, toY: number, strokeWidth: number, color: string, classes?: string | string[]): void;
     size(width: number, height: number, x?: number, y?: number): void;
     clear(): void;
     remove(): void;

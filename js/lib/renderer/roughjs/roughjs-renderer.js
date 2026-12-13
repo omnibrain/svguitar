@@ -173,10 +173,10 @@ var RoughJsRenderer = /** @class */ (function (_super) {
     RoughJsRenderer.prototype.line = function (x1, y1, x2, y2, strokeWidth, color, classes) {
         if (strokeWidth > 5 && (x1 - x2 === 0 || y1 - y2 === 0)) {
             if (Math.abs(x1 - x2) > Math.abs(y1 - y2)) {
-                this.rect(x1, y1, x2 - x1, strokeWidth, 0, color, color);
+                this.rect(x1, y1, x2 - x1, strokeWidth, 0, color, classes);
             }
             else {
-                this.rect(x1 - strokeWidth / 2, y1, strokeWidth, y2 - y1, 0, color, color);
+                this.rect(x1 - strokeWidth / 2, y1, strokeWidth, y2 - y1, 0, color, classes);
             }
         }
         else {

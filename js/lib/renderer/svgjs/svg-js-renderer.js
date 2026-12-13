@@ -37,8 +37,11 @@ var SvgJsRenderer = /** @class */ (function (_super) {
     SvgJsRenderer.prototype.title = function (title) {
         this.svg.add(this.svg.element('title').words(title));
     };
-    SvgJsRenderer.prototype.line = function (fromX, fromY, toX, toY, strokeWidth, color) {
-        this.svg.line(fromX, fromY, toX, toY).stroke({ color: color, width: strokeWidth });
+    SvgJsRenderer.prototype.line = function (fromX, fromY, toX, toY, strokeWidth, color, classes) {
+        this.svg
+            .line(fromX, fromY, toX, toY)
+            .stroke({ color: color, width: strokeWidth })
+            .addClass(renderer_1.Renderer.toClassName(classes));
     };
     SvgJsRenderer.prototype.size = function (width, height, x, y) {
         var _a;

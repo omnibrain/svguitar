@@ -8077,10 +8077,10 @@ var RoughJsRenderer = /** @class */ (function (_super) {
     RoughJsRenderer.prototype.line = function (x1, y1, x2, y2, strokeWidth, color, classes) {
         if (strokeWidth > 5 && (x1 - x2 === 0 || y1 - y2 === 0)) {
             if (Math.abs(x1 - x2) > Math.abs(y1 - y2)) {
-                this.rect(x1, y1, x2 - x1, strokeWidth, 0, color, color);
+                this.rect(x1, y1, x2 - x1, strokeWidth, 0, color, classes);
             }
             else {
-                this.rect(x1 - strokeWidth / 2, y1, strokeWidth, y2 - y1, 0, color, color);
+                this.rect(x1 - strokeWidth / 2, y1, strokeWidth, y2 - y1, 0, color, classes);
             }
         }
         else {
@@ -8301,8 +8301,11 @@ var SvgJsRenderer = /** @class */ (function (_super) {
     SvgJsRenderer.prototype.title = function (title) {
         this.svg.add(this.svg.element('title').words(title));
     };
-    SvgJsRenderer.prototype.line = function (fromX, fromY, toX, toY, strokeWidth, color) {
-        this.svg.line(fromX, fromY, toX, toY).stroke({ color: color, width: strokeWidth });
+    SvgJsRenderer.prototype.line = function (fromX, fromY, toX, toY, strokeWidth, color, classes) {
+        this.svg
+            .line(fromX, fromY, toX, toY)
+            .stroke({ color: color, width: strokeWidth })
+            .addClass(Renderer.toClassName(classes));
     };
     SvgJsRenderer.prototype.size = function (width, height, x, y) {
         var _a;
@@ -8995,16 +8998,19 @@ var SVGuitarChord = /** @class */ (function () {
             }
             if (value === OPEN) {
                 // draw an O
-                var classNames = [ElementType.OPEN_STRING, "".concat(ElementType.OPEN_STRING, "-").concat(stringIndex)];
+                var classNames = __spreadArray([
+                    ElementType.OPEN_STRING,
+                    "".concat(ElementType.OPEN_STRING, "-").concat(stringIndex)
+                ], __read((fingerOptions.className ? [fingerOptions.className] : [])), false);
                 var _k = _this.rectCoordinates(stringXPositions[stringIndex] - size / 2, y + padding, size, size), lineX1 = _k.x, lineY1 = _k.y;
                 _this.renderer.circle(lineX1, lineY1, size, effectiveStrokeWidth, effectiveStrokeColor, undefined, classNames);
             }
             else {
                 // draw an X
-                var classNames = [
+                var classNames = __spreadArray([
                     ElementType.SILENT_STRING,
-                    "".concat(ElementType.SILENT_STRING, "-").concat(stringIndex),
-                ];
+                    "".concat(ElementType.SILENT_STRING, "-").concat(stringIndex)
+                ], __read((fingerOptions.className ? [fingerOptions.className] : [])), false);
                 var startX = stringXPositions[stringIndex] - size / 2;
                 var endX = startX + size;
                 var startY = y + padding;
