@@ -1576,6 +1576,40 @@ describe('SVGuitarChord', () => {
     }
   })
 
+  describe.each([ChordStyle.normal, ChordStyle.handdrawn])('string indicator classes (%s)', (style) => {
+    beforeEach(() => {
+      svguitar
+        .chord({
+          fingers: [
+            [6, 'x', { className: 'my-silent' }],
+            [5, 'x'],
+            [1, 0, { className: 'my-open' }],
+          ],
+          barres: [],
+        })
+        .configure({ style })
+        .draw()
+    })
+
+    it('Should add the silent-string classes to both lines of the X', () => {
+      expect(container.querySelectorAll('.silent-string').length).toBe(4)
+      expect(container.querySelectorAll('.silent-string-0').length).toBe(2)
+    })
+
+    it('Should add a custom className to open and silent strings', () => {
+      expect(container.querySelectorAll('.silent-string.my-silent').length).toBe(2)
+      expect(container.querySelector('.silent-string-1.my-silent')).toBeNull()
+      expect(container.querySelector('.open-string.my-open')).not.toBeNull()
+    })
+  })
+
+  it('Should add classes to strings and frets', () => {
+    svguitar.chord({ fingers: [], barres: [] }).draw()
+
+    expect(container.querySelectorAll('.string').length).toBe(6)
+    expect(container.querySelector('.top-fret')).not.toBeNull()
+  })
+
   describe('SVG string export', () => {
     it('Should return the rendered diagram as an SVG string via toSvg()', () => {
       svguitar
