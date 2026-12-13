@@ -34,8 +34,12 @@ export class SvgJsRenderer extends Renderer {
     toY: number,
     strokeWidth: number,
     color: string,
+    classes?: string | string[],
   ): void {
-    this.svg.line(fromX, fromY, toX, toY).stroke({ color, width: strokeWidth })
+    this.svg
+      .line(fromX, fromY, toX, toY)
+      .stroke({ color, width: strokeWidth })
+      .addClass(Renderer.toClassName(classes))
   }
 
   size(width: number, height: number, x = 0, y = 0): void {

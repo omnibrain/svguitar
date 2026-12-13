@@ -1130,7 +1130,11 @@ export class SVGuitarChord {
 
         if (value === OPEN) {
           // draw an O
-          const classNames = [ElementType.OPEN_STRING, `${ElementType.OPEN_STRING}-${stringIndex}`]
+          const classNames = [
+            ElementType.OPEN_STRING,
+            `${ElementType.OPEN_STRING}-${stringIndex}`,
+            ...(fingerOptions.className ? [fingerOptions.className] : []),
+          ]
 
           const { x: lineX1, y: lineY1 } = this.rectCoordinates(
             stringXPositions[stringIndex] - size / 2,
@@ -1153,6 +1157,7 @@ export class SVGuitarChord {
           const classNames = [
             ElementType.SILENT_STRING,
             `${ElementType.SILENT_STRING}-${stringIndex}`,
+            ...(fingerOptions.className ? [fingerOptions.className] : []),
           ]
           const startX = stringXPositions[stringIndex] - size / 2
           const endX = startX + size
